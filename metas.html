@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>SENA – Módulo de Metas</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+        <link rel="stylesheet" href="assets/css/style.css ">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg sticky-top position-relative">
+            <div class="sena-navbar container-fluid ">
+                <!-- Descripcion modulo metas -->
+                <a class="logoApp sena-logo fw-bold d-flex align-items-center" href="metas.html"><i class="bi bi-bullseye"></i>MODULO METAS</a>
+                <!-- Links de navegación -->
+                <div class="collapse navbar-collapse" id="topNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item fs-5 me-5">
+                            <a class="text-white fw-bold d-flex align-items-center text-decoration-none bg-transparent" href="dashboard.html">
+                                <img src="assets/images/logos/sena-logo.svg" alt="Logo SENA" class="me-2 sena-logo">
+                                GESTIONSENA
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="metas.html">
+                                <i class="bi bi-bullseye"></i> Metas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-list-check"></i> Oferta
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-handshake"></i> Convenios
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-mortarboard"></i> Egresados
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-journal-text"></i> Gestión Curricular
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-people"></i> ECCL
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                <i class="bi bi-lightbulb"></i> Innovación
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="collapse navbar-collapse">
+                    <div class="botones">
+                        <a href="perfil.html" class="btn senabtn"><i class="bi bi-person-circle"></i> Perfil</a>
+                    </div>
+                    <div class="botones">
+                        <a href="index.html" class="btn cerrarsec"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a>
+                    </div>
+                </div>
+                <!-- Bloque de botones alineado a la izquierda -->
+                <div class="botonesOpci">
+                    <button id="openConf" class="btn sena-btn-outline">
+                        <i class="bi bi-gear"></i> Configuración
+                    </button>
+                    <div class="dropdown">
+                        <button class="btn sena-btn-outline dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="bi bi-download"></i> Exportar
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">CSV</a></li>
+                        <li><a class="dropdown-item" href="#">XLSX</a></li>
+                        <li><a class="dropdown-item" href="#">PDF</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <div class="app">
+            
+            <div class="sidebar p-3 my-3 mx-2">
+  <h6 class="mb-3">Filtros</h6>
+
+  <!-- Vigencia -->
+  <div class="mb-2">
+    <label class="form-label">Vigencia</label>
+    <div id="fVigencia" class="border rounded p-2" style="max-height: 140px; overflow-y: auto;">
+      <!-- checkboxes de vigencia -->
+      <!--
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="vig2024" value="2024">
+        <label class="form-check-label" for="vig2024">2024</label>
+      </div>
+      -->
+    </div>
+  </div>
+
+  <!-- Trimestre / Mes -->
+  <div class="row g-2">
+    <div class="col-6">
+      <label class="form-label">Trimestre</label>
+      <div id="fTrimestre" class="border rounded p-2" style="max-height: 120px; overflow-y: auto;">
+        <!-- checkboxes de trimestre -->
+      </div>
+    </div>
+    <div class="col-6">
+      <label class="form-label">Mes</label>
+      <div id="fMes" class="border rounded p-2" style="max-height: 120px; overflow-y: auto;">
+        <!-- checkboxes de mes -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Centro -->
+  <div class="mt-2">
+    <label class="form-label">Centro</label>
+    <div id="fCentro" class="border rounded p-2" style="max-height: 140px; overflow-y: auto;">
+      <!-- checkboxes de centro -->
+    </div>
+  </div>
+
+  <!-- Municipio -->
+  <div class="mt-2">
+    <label class="form-label">Municipio</label>
+    <div id="fMunicipio" class="border rounded p-2" style="max-height: 140px; overflow-y: auto;">
+      <!-- checkboxes de municipio -->
+    </div>
+  </div>
+
+  <!-- Nivel / Modalidad -->
+  <div class="row g-2 mt-2">
+    <div class="col-6">
+      <label class="form-label">Nivel</label>
+      <div id="fNivel" class="border rounded p-2" style="max-height: 120px; overflow-y: auto;">
+        <!-- checkboxes de nivel -->
+      </div>
+    </div>
+    <div class="col-6">
+      <label class="form-label">Modalidad</label>
+      <div id="fModalidad" class="border rounded p-2" style="max-height: 120px; overflow-y: auto;">
+        <!-- checkboxes de modalidad -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Estrategia / Tipo estrategia -->
+  <div class="row g-2 mt-2">
+    <div class="col-6">
+      <label class="form-label">Estrategia</label>
+      <div id="fEstrategia" class="border rounded p-2" style="max-height: 120px; overflow-y: auto;">
+        <!-- checkboxes de estrategia -->
+      </div>
+    </div>
+    <div class="col-6">
+      <label class="form-label">Tipo de estrategia</label>
+      <div id="fTipoEst" class="border rounded p-2" style="max-height: 120px; overflow-y: auto;">
+        <!-- checkboxes de tipo estrategia -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Estado ficha / Red -->
+  <div class="row g-2 mt-2">
+    <div class="col-6">
+      <label class="form-label">Estado de ficha</label>
+      <div id="fEstadoFicha" class="border rounded p-2" style="max-height: 120px; overflow-y: auto;">
+        <!-- checkboxes de estado de ficha -->
+      </div>
+    </div>
+    <div class="col-6">
+      <label class="form-label">Red conocimiento</label>
+      <input id="fRed" class="form-control" placeholder="Red"/>
+    </div>
+  </div>
+
+  <div class="d-grid gap-2 mt-3">
+    <button id="btnAplicar" class="btn btn-primary">Aplicar</button>
+    <button id="btnLimpiar" class="btn btn-outline-secondary">Limpiar</button>
+  </div>
+</div>
+
+
+            <!--  -->
+            <main class="main flex-grow-1 p-3">
+            <div class="context-bar d-flex flex-wrap gap-3 align-items-center mb-3">
+                <div><span class="label">Vigencia:</span> <span id="ctxVig" class="value">—</span></div>
+                <div><span class="label">Fecha de corte:</span> <span id="ctxCorte" class="value">—</span></div>
+                <div><span class="label">Fuentes:</span> <span class="value">PE04, PE14, DF53</span></div>
+                <div><span class="label">Última actualización:</span> <span id="ctxUpd" class="value">—</span></div>
+                <div id="ctxSem" class="chip"><span class="label">Semáforo:</span> <span class="dot" id="ctxDot" style="background:#ccc"></span> <span id="ctxSemTxt">—</span></div>
+            </div>
+
+            <div id="chips" class="mb-3 d-flex flex-wrap gap-2"></div>
+
+            <ul class="nav nav-tabs" id="tabs" role="tablist">
+                <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1" type="button">Cumplimiento vs Meta</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tTr" type="button">Trimestralización (Plan de Acción)</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2" type="button">Población Vulnerable (PE14)</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t3" type="button">Colegios / Articulación</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t4" type="button">Estrategias</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t5" type="button">Históricos (2019–2025)</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t6" type="button">Alertas DF53</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t7" type="button">Salud del Dato</button></li>
+            </ul>
+
+            <div class="tab-content pt-3">
+
+                <!-- Cumplimiento -->
+                <div class="tab-pane fade show active" id="t1">
+                <div class="row g-3">
+                    <div class="col-12 col-lg-3"><div class="kpi-card"><div class="text-muted">Meta</div><div id="kMeta" class="kpi-value">—</div></div></div>
+                    <div class="col-12 col-lg-3"><div class="kpi-card"><div class="text-muted">Ejecutado (PE04)</div><div id="kEjec" class="kpi-value">—</div></div></div>
+                    <div class="col-12 col-lg-3"><div class="kpi-card"><div class="text-muted">% Cumplimiento</div><div id="kPct" class="kpi-value">—</div></div></div>
+                    <div class="col-12 col-lg-3"><div class="kpi-card"><div class="text-muted">Brecha</div><div id="kBrecha" class="kpi-value">—</div></div></div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                    <div class="col-12 col-xl-7">
+                    <div class="card">
+                        <div class="card-header bg-white fw-semibold">Meta vs Ejecutado</div>
+                        <div class="card-body"><canvas id="bar1"></canvas></div>
+                    </div>
+                    </div>
+                    <div class="col-12 col-xl-5">
+                    <div class="card">
+                        <div class="card-header bg-white fw-semibold">Distribución por Centro</div>
+                        <div class="card-body"><canvas id="pie1"></canvas></div>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <span class="fw-semibold">Detalle por Ficha / Programa</span>
+                    <div class="mt-2">
+                    <label class="form-label">Programa</label>
+                    <input id="fPrograma" class="form-control" placeholder="Nombre o código SOFIA"/>
+                </div>
+                    <div class="input-group" style="max-width:360px;"><span class="input-group-text">🔎</span><input id="qProg" class="form-control" placeholder="Buscar programa/ficha…"/></div>
+                    </div>
+                    <div class="table-scroll">
+                    <table class="table table-hover align-middle mb-0 table-dense" id="tblCumpl">
+                        <thead class="table-light">
+                        <tr>
+                            <th>Vigencia</th><th>Centro</th><th>Programa</th><th>Código Programa</th><th>Ficha</th><th>Estado Ficha</th>
+                            <th>Municipio</th><th>Código DANE</th><th>Nivel</th><th>Modalidad</th><th>Estrategia</th><th>Tipo Estrategia</th>
+                            <th>Trimestre</th><th>Mes</th><th>Inicio</th><th>Fin</th><th>Duración (h)</th>
+                            <th>Cupos plan</th><th>Matriculados</th><th>En formación</th><th>Certificados</th><th>Deserciones</th>
+                            <th>Meta</th><th>Ejecutado</th><th>%</th><th>Brecha</th><th>Sede</th><th>Jornada</th><th>Red</th><th>Responsable</th><th>Observaciones</th>
+                        </tr>
+                        </thead>
+                        <tbody id="tbody"></tbody>
+                    </table>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Trimestralización -->
+                <div class="tab-pane fade" id="tTr">
+                <div class="row g-3">
+                    <div class="col-12 col-xl-6">
+                    <div class="card">
+                        <div class="card-header bg-white fw-semibold">Plan vs Ejecutado por Trimestre</div>
+                        <div class="card-body"><canvas id="barTr"></canvas></div>
+                    </div>
+                    </div>
+                    <div class="col-12 col-xl-6">
+                    <div class="card">
+                        <div class="card-header bg-white fw-semibold">Detalle Trimestral</div>
+                        <div class="table-scroll">
+                        <table class="table table-striped table-dense mb-0" id="tblTr">
+                            <thead class="table-light"><tr>
+                            <th>Trimestre</th><th>Plan %</th><th>Plan Meta</th><th>Ejecutado</th><th>% Ejec.</th><th>Desviación</th><th>Acum. Plan</th><th>Acum. Ejec.</th><th>Proyección cierre</th>
+                            </tr></thead>
+                            <tbody id="tbTr"></tbody>
+                        </table>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Población -->
+                <div class="tab-pane fade" id="t2">
+                <div class="row g-3">
+                    <div class="col-sm-6 col-lg-3"><div class="kpi-card"><div class="text-muted">Víctimas</div><div class="kpi-value" id="pv1">—</div></div></div>
+                    <div class="col-sm-6 col-lg-3"><div class="kpi-card"><div class="text-muted">NARP</div><div class="kpi-value" id="pv2">—</div></div></div>
+                    <div class="col-sm-6 col-lg-3"><div class="kpi-card"><div class="text-muted">Discapacidad</div><div class="kpi-value" id="pv3">—</div></div></div>
+                    <div class="col-sm-6 col-lg-3"><div class="kpi-card"><div class="text-muted">Indígena</div><div class="kpi-value" id="pv4">—</div></div></div>
+                </div>
+                <div class="row g-3 mt-1">
+                    <div class="col-12 col-xl-6">
+                    <div class="card">
+                        <div class="card-header bg-white fw-semibold">Composición</div>
+                        <div class="card-body"><canvas id="pie2"></canvas></div>
+                    </div>
+                    </div>
+                    <div class="col-12 col-xl-6">
+                    <div class="card">
+                        <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        Detalle por Municipio y Características
+                        <div class="input-group" style="max-width:360px;"><span class="input-group-text">🔎</span><input id="qPob" class="form-control" placeholder="Buscar municipio…"/></div>
+                        </div>
+                        <div class="table-scroll">
+                        <table class="table table-striped table-dense mb-0" id="tblPob">
+                            <thead class="table-light"><tr>
+                            <th>Municipio</th><th>Código DANE</th><th>Sexo</th><th>Grupo etario</th><th>Zona</th><th>Víctimas</th><th>NARP</th><th>Discapacidad</th><th>Indígena</th><th>Tipo discapacidad</th><th>Cond. migrante</th><th>Total</th>
+                            </tr></thead>
+                            <tbody id="tbPoblacion"></tbody>
+                        </table>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Colegios -->
+                <div class="tab-pane fade" id="t3">
+                <div class="card">
+                    <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    Colegios por NIT
+                    <div class="input-group" style="max-width:360px;"><span class="input-group-text">🔎</span><input id="qCole" class="form-control" placeholder="Buscar colegio…"/></div>
+                    </div>
+                    <div class="table-scroll">
+                    <table class="table table-striped table-dense mb-0" id="tblCole">
+                        <thead><tr><th>NIT</th><th>Nombre</th><th>Código DANE</th><th>Municipio</th><th>Vigencia convenio</th><th>Estado convenio</th><th>Cupos/meta</th><th>Matriculados</th><th>% cumplimiento</th><th>Jornada</th><th>Sede</th></tr></thead>
+                        <tbody id="tbColegios"></tbody>
+                    </table>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Estrategias -->
+                <div class="tab-pane fade" id="t4">
+                <div class="row g-3">
+                    <div class="col-12 col-xl-6">
+                    <div class="card">
+                        <div class="card-header bg-white fw-semibold">Comparativo por Estrategia</div>
+                        <div class="card-body"><canvas id="bar2"></canvas></div>
+                    </div>
+                    </div>
+                    <div class="col-12 col-xl-6">
+                    <div class="card">
+                        <div class="card-header bg-white fw-semibold">Detalle por Estrategia</div>
+                        <div class="table-scroll">
+                        <table class="table table-hover table-dense mb-0" id="tblEst">
+                            <thead class="table-light"><tr>
+                            <th>Estrategia</th><th>ID</th><th>Responsable</th><th>Meta anual</th><th>Meta T1</th><th>Meta T2</th><th>Meta T3</th><th>Meta T4</th><th>Ejec. T1</th><th>Ejec. T2</th><th>Ejec. T3</th><th>Ejec. T4</th><th>% T1</th><th>% T2</th><th>% T3</th><th>% T4</th>
+                            </tr></thead>
+                            <tbody id="tbEstrategias"></tbody>
+                        </table>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Históricos -->
+                <div class="tab-pane fade" id="t5">
+                <div class="row g-3">
+                    <div class="col-12 col-xl-6">
+                    <div class="card"><div class="card-header bg-white fw-semibold">% Cumplimiento por Vigencia</div><div class="card-body"><canvas id="line1"></canvas></div></div>
+                    </div>
+                    <div class="col-12 col-xl-6">
+                    <div class="card">
+                        <div class="card-header bg-white fw-semibold">Detalle histórico (2019–2025)</div>
+                        <div class="table-scroll">
+                        <table class="table table-striped table-dense mb-0" id="tblHist">
+                            <thead class="table-light"><tr><th>Vigencia</th><th>Meta DG</th><th>Ajuste meta</th><th>Cupos pasa</th><th>Ejecutado</th><th>% Cumplimiento</th><th>Brecha</th></tr></thead>
+                            <tbody id="tbHistorico"></tbody>
+                        </table>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Alertas DF53 -->
+                <div class="tab-pane fade" id="t6">
+                <div class="card">
+                    <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    Fichas en ejecución sin programación (DF53)
+                    <div class="input-group" style="max-width:360px;"><span class="input-group-text">🔎</span><input id="qAlerta" class="form-control" placeholder="Buscar por programa/centro/ficha…"/></div>
+                    </div>
+                    <div class="table-scroll">
+                    <table class="table table-hover table-dense mb-0" id="tblAlerta">
+                        <thead class="table-light"><tr>
+                        <th>Ficha</th><th>Vigencia</th><th>Trimestre</th><th>Fecha detección</th><th>Causal</th><th>Centro</th><th>Programa</th><th>Municipio</th><th>Estrategia</th><th>Severidad</th><th>Estado</th><th>Responsable</th><th>Fecha límite</th><th>Acción correctiva</th><th>Referencia</th>
+                        </tr></thead>
+                        <tbody id="tbAlertas"></tbody>
+                    </table>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Salud del Dato -->
+                <div class="tab-pane fade" id="t7">
+                <div class="card">
+                    <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    Hallazgos de calidad de datos
+                    <div class="input-group" style="max-width:360px;"><span class="input-group-text">🔎</span><input id="qSalud" class="form-control" placeholder="Buscar hallazgo…"/></div>
+                    </div>
+                    <div class="table-scroll">
+                    <table class="table table-striped table-dense mb-0" id="tblSalud">
+                        <thead class="table-light"><tr>
+                        <th>Regla/ID</th><th>Dataset</th><th>Campo</th><th>% afectados</th><th># registros</th><th>Fecha última validación</th><th>Prioridad</th><th>Responsable</th><th>Detalle</th><th>Estado</th>
+                        </tr></thead>
+                        <tbody id="tbSalud"></tbody>
+                    </table>
+                    </div>
+                </div>
+                </div>
+
+            </div>
+            </main>
+        </div>
+
+        <!-- ===== Modal Fullscreen de Configuración ===== -->
+        <div class="modal fade" id="configModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-gear"></i> Configuración</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                <ul class="nav nav-tabs" id="confTabs" role="tablist">
+                    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#cSem" type="button">Semáforo</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cTri" type="button">Trimestralización</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cDocs" type="button">Documentos</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cCat" type="button">Catálogos</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cRoles" type="button">Roles</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#cPar" type="button">Parámetros</button></li>
+                </ul>
+
+                <div class="tab-content pt-3">
+
+                    <!-- Semáforo -->
+                    <div class="tab-pane fade show active" id="cSem">
+                    <div class="row g-3">
+                        <div class="col-12 col-xl-6">
+                        <div class="config-section">
+                            <h6 class="fw-semibold mb-3">Umbrales</h6>
+                            <div class="row g-2">
+                            <div class="col-6"><label class="form-label">Rojo &lt; (%)</label><input id="semRojo" type="number" class="form-control" value="90" min="0" max="200" step="0.1"></div>
+                            <div class="col-6"><label class="form-label">Verde ≥ (%)</label><input id="semVerde" type="number" class="form-control" value="100" min="0" max="300" step="0.1"></div>
+                            </div>
+                            <small class="text-muted d-block mt-1">Amarillo se aplica entre Rojo y Verde.</small>
+                            <hr>
+                            <h6 class="fw-semibold mb-2">Colores</h6>
+                            <div class="row g-2">
+                            <div class="col-4"><label class="form-label">Rojo</label><input id="colRojo" type="color" class="form-control form-control-color" value="#DC2626"></div>
+                            <div class="col-4"><label class="form-label">Amarillo</label><input id="colAmarillo" type="color" class="form-control form-control-color" value="#F59E0B"></div>
+                            <div class="col-4"><label class="form-label">Verde</label><input id="colVerde" type="color" class="form-control form-control-color" value="#16A34A"></div>
+                            </div>
+                            <div class="mt-3">
+                            <label class="form-label">Ámbito</label>
+                            <select id="semAmbito" class="form-select">
+                                <option>Global</option><option>Por vigencia</option><option>Por centro</option><option>Por estrategia</option>
+                            </select>
+                            </div>
+                        </div>
+                        </div>
+                        <div class="col-12 col-xl-6">
+                        <div class="config-section">
+                            <h6 class="fw-semibold mb-3">Vista previa</h6>
+                            <div class="table-responsive">
+                            <table class="table table-sm align-middle">
+                                <thead class="table-light"><tr><th>% Cumplimiento</th><th>Color</th></tr></thead>
+                                <tbody id="semPreview"></tbody>
+                            </table>
+                            </div>
+                            <div class="alert alert-secondary mb-0">
+                            La etiqueta de semáforo se mostrará en la barra de contexto y podrá usarse en tableros.
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Trimestralización -->
+                    <div class="tab-pane fade" id="cTri">
+                    <div class="config-section">
+                        <div class="row g-3 align-items-end">
+                        <div class="col-12 col-md-2">
+                            <label class="form-label">Vigencia</label>
+                            <select id="triVigencia" class="form-select"><option>2025</option><option>2024</option><option>2023</option></select>
+                        </div>
+                        <div class="col-6 col-md-2"><label class="form-label">T1 (%)</label><input id="tri1" type="number" class="form-control" value="60" min="0" max="100" step="0.1"></div>
+                        <div class="col-6 col-md-2"><label class="form-label">T2 (%)</label><input id="tri2" type="number" class="form-control" value="70" min="0" max="100" step="0.1"></div>
+                        <div class="col-6 col-md-2"><label class="form-label">T3 (%)</label><input id="tri3" type="number" class="form-control" value="90" min="0" max="100" step="0.1"></div>
+                        <div class="col-6 col-md-2"><label class="form-label">T4 (%)</label><input id="tri4" type="number" class="form-control" value="100" min="0" max="100" step="0.1"></div>
+                        <div class="col-12 col-md-2">
+                            <div class="form-text">La suma debe ser 100</div>
+                            <div class="pill mt-1">Suma: <span id="triSuma">320%</span></div>
+                        </div>
+                        </div>
+                        <div class="progress my-3" role="progressbar" aria-label="Suma" aria-valuemin="0" aria-valuemax="100">
+                        <div id="triBar" class="progress-bar" style="width: 100%;">100%</div>
+                        </div>
+                        <div class="alert alert-secondary mb-0">Estos porcentajes alimentan el tab “Trimestralización”.</div>
+                    </div>
+                    </div>
+
+                    <!-- Documentos -->
+                    <div class="tab-pane fade" id="cDocs">
+                    <div class="config-section">
+                        <h6 class="fw-semibold mb-3">Cargar documento oficial</h6>
+                        <div class="row g-2">
+                        <div class="col-12 col-md-2">
+                            <label class="form-label">Vigencia</label>
+                            <select id="docVigencia" class="form-select"><option>2025</option><option>2024</option><option>2023</option><option>2019</option></select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Tipo</label>
+                            <select id="docTipo" class="form-select">
+                            <option>Plan de Acción</option>
+                            <option>Calendario Académico</option>
+                            <option>Resolución</option>
+                            <option>Anexo</option>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Estado</label>
+                            <select id="docEstado" class="form-select"><option>Vigente</option><option>En revisión</option><option>Obsoleto</option></select>
+                        </div>
+                        <div class="col-6 col-md-2">
+                            <label class="form-label">Versión</label>
+                            <input id="docVersion" class="form-control" placeholder="v1, v2...">
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Archivo</label>
+                            <input id="docFile" type="file" class="form-control" accept=".pdf,.xlsx,.xls,.zip">
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Notas</label>
+                            <input id="docNotas" class="form-control" placeholder="Descripción / cambios">
+                        </div>
+                        </div>
+                        <div class="mt-3 d-flex gap-2">
+                        <button id="docAgregar" class="btn btn-primary"><i class="bi bi-upload"></i> Agregar</button>
+                        <button id="docLimpiar" class="btn btn-outline-secondary">Limpiar</button>
+                        </div>
+                        <hr>
+                        <h6 class="fw-semibold">Documentos cargados</h6>
+                        <div class="table-responsive">
+                        <table class="table table-striped align-middle mb-0">
+                            <thead class="table-light"><tr>
+                            <th>Vigencia</th><th>Tipo</th><th>Archivo</th><th>Versión</th><th>Estado</th><th>Notas</th><th>Fecha</th><th>Acciones</th>
+                            </tr></thead>
+                            <tbody id="docsBody"></tbody>
+                        </table>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Catálogos -->
+                    <div class="tab-pane fade" id="cCat">
+                    <div class="config-section">
+                        <h6 class="fw-semibold mb-3">Homologación de catálogos</h6>
+                        <div class="row g-3">
+                        <div class="col-12 col-lg-6">
+                            <label class="form-label">Centros, Programas, Municipios (CSV/XLSX)</label>
+                            <input id="catFile" type="file" class="form-control" accept=".csv,.xlsx,.xls">
+                            <div class="form-text">Se validarán códigos DANE, NIT, catálogos de estrategias y modalidades.</div>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <div class="alert alert-secondary mb-0">En la maqueta no se procesan archivos, pero quedará el registro “pendiente de validación” para pruebas de UI.</div>
+                        </div>
+                        </div>
+                        <hr>
+                        <h6 class="fw-semibold">Últimos cargues</h6>
+                        <ul id="catList" class="list-group"></ul>
+                    </div>
+                    </div>
+
+                    <!-- Roles -->
+                    <div class="tab-pane fade" id="cRoles">
+                    <div class="config-section">
+                        <h6 class="fw-semibold mb-3">Roles y permisos</h6>
+                        <div class="row g-3">
+                        <div class="col-12 col-md-4">
+                            <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="roleParam">
+                            <label class="form-check-label" for="roleParam">Parametrizador</label>
+                            </div>
+                            <div class="text-muted small">Configura semáforo, trimestralización y catálogos.</div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="roleCargue">
+                            <label class="form-check-label" for="roleCargue">Cargador</label>
+                            </div>
+                            <div class="text-muted small">Carga documentos oficiales.</div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="roleConsulta" checked>
+                            <label class="form-check-label" for="roleConsulta">Consulta</label>
+                            </div>
+                            <div class="text-muted small">Solo lectura de tableros.</div>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+
+                    <!-- Parámetros -->
+                    <div class="tab-pane fade" id="cPar">
+                    <div class="config-section">
+                        <h6 class="fw-semibold mb-3">Parámetros generales</h6>
+                        <div class="row g-3">
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Fecha de corte</label>
+                            <input id="parCorte" type="date" class="form-control" value="2025-06-30">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Decimales (%)</label>
+                            <input id="parDec" type="number" class="form-control" value="2" min="0" max="4">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Zona horaria</label>
+                            <input id="parTz" class="form-control" placeholder="America/Bogota" value="America/Bogota">
+                        </div>
+                        <div class="col-12 col-md-3">
+                            <label class="form-label">Idioma</label>
+                            <select id="parLang" class="form-select"><option>es-CO</option><option>es</option><option>en</option></select>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+
+                </div>
+                </div>
+                <div class="modal-footer">
+                <div class="text-danger me-auto" id="confError" hidden></div>
+                <button id="confProbar" class="btn btn-outline-secondary">Probar en demo</button>
+                <button id="confGuardar" class="btn btn-primary"><i class="bi bi-save"></i> Guardar</button>
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+            </div>
+        </div>
+
+        <footer class="footer-sena mt-auto">
+            <div class="footer-top container row py-4 mx-auto">
+            <div class="col-md-4 mb-3">
+                <img src="img/sena-logo.svg" alt="Logo SENA" class="footer-logo mb-2">
+                <p class="footer-description">
+                Servicio Nacional de Aprendizaje – SENA. Módulo de Metas. 
+                Todas las funciones, cursos y servicios oficiales están regulados y certificados.
+                </p>
+            </div>
+            <div class="col-md-2 mb-3">
+                <h6 class="footer-title">Enlaces útiles</h6>
+                <ul class="footer-links list-unstyled">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Oferta educativa</a></li>
+                <li><a href="#">Certificados</a></li>
+                <li><a href="#">Ayuda / Soporte</a></li>
+                <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h6 class="footer-title">Contacto</h6>
+                <ul class="contact-info list-unstyled">
+                <li><i class="bi bi-geo-alt-fill me-2"></i>Calle 57 No. 8 ‐ 69 Bogotá D.C., Colombia</li>
+                <li><i class="bi bi-telephone-fill me-2"></i>+(57) 601 736 60 60</li>
+                <li><i class="bi bi-phone me-2"></i>01 8000 910 270</li>
+                <li><i class="bi bi-clock-fill me-2"></i>Lun-Vie: 7:00‐19:00 ‐ Sáb: 8:00‐13:00</li>
+                </ul>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h6 class="footer-title">Síguenos</h6>
+                <div class="social-links">
+                <a href="#" class="me-2"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="me-2"><i class="bi bi-x"></i></a>
+                <a href="#" class="me-2"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="me-2"><i class="bi bi-youtube"></i></a>
+                <a href="#" class="me-2"><i class="bi bi-linkedin"></i></a>
+                </div>
+
+            </div>
+            </div>
+            <div class="footer-bottom py-3 text-center">
+            <small>© 2025 Servicio Nacional de Aprendizaje – SENA. Todos los derechos reservados.</small>
+            </div>
+        </footer>
+
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/script.js"></script>
+
+        <script>
+            // Ejemplo para vigencias
+            const contVigencia = document.getElementById('fVigencia');
+            const vigencias = [2023, 2024, 2025];
+
+            vigencias.forEach(v => {
+            const div = document.createElement('div');
+            div.className = 'form-check form-check-inline';
+            div.innerHTML = `
+                <input class="form-check-input" type="checkbox" id="vig${v}" value="${v}">
+                <label class="form-check-label" for="vig${v}">${v}</label>
+            `;
+            contVigencia.appendChild(div);
+            });
+
+            // Para leer seleccionados al hacer clic en "Aplicar"
+            document.getElementById('btnAplicar').addEventListener('click', () => {
+            const seleccionVigencias = Array.from(
+                contVigencia.querySelectorAll('input[type="checkbox"]:checked')
+            ).map(chk => chk.value);
+
+            // Repite mismo patrón para centro, programa, etc.
+            console.log('vigencias seleccionadas', seleccionVigencias);
+            });
+
+        </script>
+    
+    </body>
+</html>
